@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drekxus Studio</title>
+</head>
+<body>
+  <h1>Drekxus Studio</h1>
+  ```html <!DOCTYPE html> <html lang="en">
+    <head> 
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+      <title>DREKXUS Autonomous Music Studio</title> 
+      <script src="https://cdn.tailwindcss.com"></script>
+    </head> <body class="bg-gray-950 text-gray-100 font-sans min-h-screen p-4 sm:p-6"> 
+      <div class="container mx-auto max-w-4xl">
+        <header class="border-b border-gray-800 pb-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-wider text-cyan-400">DREKXUS // MOBILE STUDIO</h1> 
+          <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1 rounded border border-cyan-800">Vercel Cloud Online</span> 
+        </header> 
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <!-- Control Panel --> 
+          <div class="bg-gray-900 p-5 rounded-lg border border-gray-800 shadow-lg"> <h2 class="text-lg font-semibold mb-4 text-gray-200">Project Parameters</h2> <label class="block text-sm text-gray-400 mb-1">Genre & Vibe</label> <input type="text" id="genre" value="Heavy EDM, Indie Rock, 128 BPM" class="w-full bg-gray-950 border border-gray-800 rounded p-2 mb-4 text-sm text-gray-200 focus:outline-none focus:border-cyan-500"> 
+<label class="block text-sm text-gray-400 mb-1">Core Theme / Voices</label> <input type="text" id="theme" value="Static & Stardust, cute high girl voice + deep chill male voice" class="w-full bg-gray-950 border border-gray-800 rounded p-2 mb-4 text-sm text-gray-200 focus:outline-none focus:border-cyan-500"> <button onclick="compileProject()" class="w-full bg-cyan-600 hover:bg-cyan-500 text-gray-950 font-bold py-2.5 px-4 rounded transition mb-3"> Compile & Save to Cloud Memory </button> <button onclick="loadHistory()" class="w-full bg-gray-800 hover:bg-gray-700 text-cyan-300 text-sm font-semibold py-2.5 px-4 rounded transition border border-gray-700"> Load Studio Memory History </button> </div> <!-- Output & Status Monitor --> <div class="bg-gray-900 p-5 rounded-lg border border-gray-800 flex flex-col justify-between shadow-lg"> <div> <h2 class="text-lg font-semibold mb-4 text-gray-200">Operations Log</h2> <div id="logBox" class="bg-gray-950 p-3 rounded border border-gray-800 h-56 overflow-y-auto text-xs font-mono text-cyan-400">
+<label class="block text-sm text-gray-400 mb-1">Core Theme / Voices</label> <input type="text" id="theme" value="Static & Stardust, cute high girl voice + deep chill male voice" class="w-full bg-gray-950 border border-gray-800 rounded p-2 mb-4 text-sm text-gray-200 focus:outline-none focus:border-cyan-500"> <button onclick="compileProject()" class="w-full bg-cyan-600 hover:bg-cyan-500 text-gray-950 font-bold py-2.5 px-4 rounded transition mb-3"> Compile & Save to Cloud Memory </button> <button onclick="loadHistory()" class="w-full bg-gray-800 hover:bg-gray-700 text-cyan-300 text-sm font-semibold py-2.5 px-4 rounded transition border border-gray-700"> Load Studio Memory History </button> </div> <!-- Output & Status Monitor --> <div class="bg-gray-900 p-5 rounded-lg border border-gray-800 flex flex-col justify-between shadow-lg"> <div> <h2 class="text-lg font-semibold mb-4 text-gray-200">Operations Log</h2> <div id="logBox" class="bg-gray-950 p-3 rounded border border-gray-800 h-56 overflow-y-auto text-xs font-mono text-cyan-400"> 
+[System] DREKXUS Mobile Studio initialized.<br> [System] Using browser LocalStorage memory. Ready. </div> </div> <div class="mt-4 pt-2 border-t border-gray-800"> <span class="text-xs text-gray-500">Host: Vercel Serverless Architecture</span> </div> </div> </div> </div> <script> function compileProject() { const genre = document.getElementById('genre').value; const theme = document.getElementById('theme').value; const logBox = document.getElementById('logBox'); logBox.innerHTML += `<br><span class="text-yellow-400">[Processing]</span> Compiling parameters...`; // Master prompt formulation for "Static & Stardust" const masterPrompt = `Genre: ${genre}. Theme: ${theme}. Style: Dual vocals, cute high-pitched female voice and deep chill male baritone voice. 128 BPM, heavy drop.`;
+
+// Save to browser LocalStorage (Mobile Memory) try { let history = JSON.parse(localStorage.getItem('drekxus_projects') || '[]'); const newProject = { id: history.length + 1, prompt: masterPrompt, timestamp: new Date().toLocaleTimeString() }; history.unshift(newProject); localStorage.setItem('drekxus_projects', JSON.stringify(history)); logBox.innerHTML += `<br><span class="text-green-400">[Success]</span> Saved to mobile memory!`; logBox.innerHTML += `<br><span class="text-cyan-300">> Prompt:</span> ${masterPrompt}`; } catch (error) { logBox.innerHTML += `<br><span class="text-red-400">[Error]</span> ${error}`; } logBox.scrollTop = logBox.scrollHeight; }function loadHistory() { const logBox = document.getElementById('logBox'); logBox.innerHTML += `<br><span class="text-yellow-400">[Memory]</span> Fetching past mobile projects...`; try { let history = JSON.parse(localStorage.getItem('drekxus_projects') || '[]'); if(history.length === 0) { logBox.innerHTML += `<br>[Memory] No saved projects found yet.`; } else { logBox.innerHTML += `<br><span class="text-green-400">[Memory]</span> Found ${history.length} saved project(s):`; history.forEach(item => { logBox.innerHTML += `<br>> <span class="text-gray-400">[#${item.id} @ ${item.timestamp}]</span> ${item.prompt}`; }); } } catch (error) { logBox.innerHTML += `<br><span class="text-red-400">[Error]</span> ${error}`; } logBox.scrollTop = logBox.scrollHeight; } </script> </body> </html> ``` ---
+</body>
+</html>
